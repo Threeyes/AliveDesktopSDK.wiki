@@ -11,6 +11,26 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180029386-4e7329df-a3fa-45a6-bc80-fe8990ac0961.png)
 
+### 注意
+
+Item根目录：
+* Item使用的所有自定义资源应放在此文件夹内（如模型、贴图、脚本），否则这些资源会无法导出（Unity默认资源或第三方插件内置资源除外）。
+
+Item名称（Name）:
+* 不能为空；
+* 不能以空字符开头；
+* 不能包含任意无效的文件名字符。
+
+Item预览图（Preview）：
+* 预览图必须设置才能正常打包；
+* 如果你选择的预览图存储在项目文件夹外部，它将被克隆到`[Item根目录]/Datas`文件夹中；
+* 可以点击`Create Screenshot`按键创建截图，或者使用[ShareX](https://store.steampowered.com/app/400040/ShareX/)或[Captura](https://github.com/MathewSachin/Captura)录制Gif文件；
+* 预览图只支持jpg、jpeg、png及gif小写后缀的文件；
+* 文件大小不应大于1024KB，你可以使用[ezgif.com](https://ezgif.com/optimize)网站免费压缩gif文件。
+
+Item类型（Type）:
+* 当类型为Scene时，Item需要有特定的Scene文件才能打包，且下方的`Create Scene`按键才会有效。
+
 ## 编辑面板
 这个面板用于[编辑Item](3.-Edit-item). 
 
@@ -25,20 +45,3 @@
 这个面板用于[上传Item](5.-Upload-item)到Workshop. 
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180032147-080491a1-7298-40a2-8c75-6fda4b6581d8.png)
-
-# 注意
-
-Item根目录：
-* Item使用的所有自定义资源应放在此文件夹内（如模型、贴图、脚本），否则这些资源会无法导出（Unity默认资源或第三方插件内置资源除外）。
-
-Item名称:
-* 不能为空；
-* 不能以空字符开头；
-* 不能包含任意无效的文件名字符。
-
-Item预览图：
-* 预览图必须设置才能正常打包；
-* 如果你选择的预览图存储在项目文件夹外部，它将被克隆到`[Item根目录]/Datas`文件夹中；
-* 可以点击`Create Screenshot`按键创建截图，或者使用[ShareX](https://store.steampowered.com/app/400040/ShareX/)或[Captura](https://github.com/MathewSachin/Captura)录制Gif文件；
-* 预览图只支持jpg、jpeg、png及gif小写后缀的文件；
-* 文件大小不应大于1024KB，你可以使用[ezgif.com](https://ezgif.com/optimize)网站免费压缩gif文件。

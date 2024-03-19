@@ -1,5 +1,5 @@
 # 创建Item场景
-点击`Item Manager`窗口的`Create Scene`按钮，会弹出来一个`Select Template`窗口，这里提供了常用的Item模板场景，任选一个然后点击`Create`按键，一个新的`Entry.unity`场景文件及相关资源将会被克隆并存储在`[Item根目录]/Scenes`目录下。
+点击`Item Manager`窗口的`Create Scene`按钮，会弹出来一个`Select Template`窗口，这里提供了常用的Item模板场景，在左侧选中符合的一项然后点击`Create`按键，一个新的`Entry.unity`场景文件及相关资源将会被克隆并存储在`[Item根目录]/Scenes`目录下。
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180113936-758112c6-e383-4e58-9c79-f1889675e8d5.png)
 
@@ -9,6 +9,35 @@
 在Hierarchy窗口，你可以看到以下两个场景:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180242243-8f117a34-deb0-4fde-b1ba-82b29639ad21.png)
+
+## Entry 场景
+应用运行后加载的主场景，包含了环境配置以及逻辑代码。
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240319171636.png)
+
+### 游戏对象及组件
+该场景可能包含以下游戏对象，其中标识为`[必要]`代表该游戏对象必须包含在该场景（或组件必须附着在游戏对象中）， `[可选]`代表非必须包含:
+
+**AliveDesktop** `[必要]`:该场景的主控制器。它有以下组件:
+* AD_AliveDesktop`[必要]`: 标记该物体为AliveDesktop单例。
+
+**ShellController** `[必要]`:管理环境设置。它有以下组件:
+* AD_DefaultShellController (或IAD_ShellController的子类) `[必要]`: 自定义ShellItem的生成规则（如生成区域、生成间隔）。
+
+
+**EnvironmentController** `[可选]`:管理环境设置。它有以下组件:
+* AD_DefaultEnvironmentController (或IAD_EnvironmentController的子类) `[必要]`: 自定义环境设置(如灯光、天空盒或反射等)。
+
+**PostProcessingController** `[可选]`: 管理PostProcessing设置。它有以下组件:
+* AD_DefaultPostProcessingController (或IAD_PostProcessingController的子类) `[必要]`: 自定义PostProcessing设置。
+
+**XRController** `[可选]`: 管理XR设置。它有以下组件:
+* AD_DefaultXRController (或IAD_XRController的子类) `[必要]`: 自定义初始传送点、XR移动模式等。
+
+**PD Group** `[可选]`: 如果你想为用户提供可配置/存储的数据，你需要在该物体下增加带指定PersistentData组件的子物体:
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180240805-162a71e1-d93d-4f93-8669-b3beebd9617e.png)
+
 
 ## AliveDesktopHub_Simulator场景
 
@@ -30,7 +59,7 @@
 
 ### SettingManager Group (处理用户设置)
 
-* **CommonSettingManager**: 管理躁动光标的通用设置（如光标大小或状态设置）。当程序运行后，如果你更改了`AC_CommonSettingManagerSimulator`组件的相关字段，那么程序将会发送对应的事件。
+* **CommonSettingManager**: 管理躁动光标的通用设置（如光标大小或状态设置）。当程序运行后，如果你更改了`AD_CommonSettingManagerSimulator`组件的相关字段，那么程序将会发送对应的事件。
 
 ### CursorManager Group (处理程序数据及事件)
 
@@ -40,7 +69,7 @@
 
 * **TransformManager**: 管理光标变换。
 
-* **StateManager**: 管理光标状态。在`AC_StateManagerSimulator`组件有一个`[Debug]`折叠菜单，里面有便于测试状态的相关字段。
+* **StateManager**: 管理光标状态。在`AD_StateManagerSimulator`组件有一个`[Debug]`折叠菜单，里面有便于测试状态的相关字段。
 
 * **SceneManager**: 管理场景变换。
 
@@ -48,26 +77,3 @@
 该物体组主要辅助你按照规范摆放Item，以及通过UGUI显示光标状态，你可以通过修改`Assets/Resources/Threeyes/AliveDesktopSDKSetting.asset`配置文件来开关其辅助功能。默认它会使用Gizmo显示光标的默认原点以及边界:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180350007-1be6bea9-72da-41bc-b3b0-5401e710603c.png)
-
-## Entry 场景
-该场景包含了Item的模型以及逻辑。
-
-![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240319171636.png)
-
-### 游戏对象及组件
-该场景可能包含以下游戏对象:
-
-**AliveDesktop** `[必要]`:控制光标的行为，光标所用模型(如光标指针)可以作为其子对象。它有以下组件:
-* AC_AliveDesktop`[必要]`: 标记该物体为AliveDesktop单例。
-* AC_DefaultTransformController (或AC_TransformControllerBase的子类) `[可选]`:复写AliveDesktop的移动行为。
-* AC_DefaultStateController (或AC_StateControllerBase的子类) `[可选]`:复写AliveDesktop在不同状态的行为。
-
-**EnvironmentController** `[可选]`:管理环境设置。它有以下组件:
-* AC_DefaultEnvironmentController (或AC_EnvironmentControllerBase的子类) `[必要]`: 复写环境设置(如灯光、天空盒或反射)。
-
-**PostProcessingController** `[可选]`: 管理PostProcessing设置。它有以下组件:
-* AC_DefaultPostProcessingController (或AC_PostProcessingControllerBase的子类) `[必要]`: 复写PostProcessing设置。
-
-**PD Group** `[可选]`: 如果你想为用户提供可配置/存储的数据，你需要在该物体下增加带指定PersistentData组件的子物体:
-
-![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180240805-162a71e1-d93d-4f93-8669-b3beebd9617e.png)
