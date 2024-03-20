@@ -16,7 +16,7 @@ This scene simulate the runtime environment, so that you can run some test witho
 
 ![image](https://github.com/Threeyes/AliveCursorSDK/wiki/images/180121665-32308e9c-54f3-45d8-b037-2775ceeff735.png)
 
-Note that this scene asset is located in `readonly` Pacakge folder by default, you need to [import or update](1.-Setup-SDK) `Simulator` assets in `PacakgeManager` Window first.
+Note that this scene asset is located in `readonly` Pacakge folder by default, you need to [import or update](Setup-SDK) `Simulator` assets in `PacakgeManager` Window first.
 
 Here's some important gameobjects in this scene (you can skip this part if you feel bored):
 
