@@ -17,24 +17,26 @@
 
 ## 资源文件
 资源文件主要为用于场景中提供装饰或交互的prefab，有以下几类：
-* 壳物体（ShellItem）：此类物体用于替代桌面图标（如文件、文件夹、快捷方式），能够以文本、贴图等形式呈现对应图标的名称、预览图。
+* 壳物体（Shell Item）：此类物体用于替代桌面图标（如文件、文件夹、快捷方式），能够以文本、贴图等形式呈现对应图标的名称、预览图。
+
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240319232123.png)
 
-* 装饰物体（DecorationItem）：此类物体不与桌面图标绑定，可供用户在运行时添加/删除。有以下两类：
+* 装饰物体（Decoration Item）：此类物体不与桌面图标绑定，可供用户在运行时添加/删除。有以下两类：
 >* 静态装饰物：可提供基础的装饰功能，如桌子、墙面等；
 >* 可交互装饰物：可供玩家进行交互，如下图的玩具车：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
 
+# 创建资源文件
+【Todo：介绍如果通过资源创建对应的资源文件】
 
 # 创建Item场景
-点击`Item Manager`窗口的`Create Scene`按钮，会弹出来一个`Select Template`窗口，这里提供了常用的Item模板场景，在左侧选中符合的一项然后点击`Create`按键，一个新的`Entry.unity`场景文件及相关资源将会被克隆并存储在`[Item根目录]/Scenes`目录下。
+如果Item类型是场景，则需要为其添加一个主场景才能正常打包。点击`Item Manager`窗口的`Create Scene`按钮，会弹出来一个`Select Template`窗口，这里提供了常用的Item模板场景，在左侧选中符合的一项然后点击`Create`按键，一个新的`Entry.unity`场景文件及相关资源将会被克隆并存储在`[Item根目录]/Scenes`目录下。
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180113936-758112c6-e383-4e58-9c79-f1889675e8d5.png)
 
-一旦场景创建完成，你可以点击`Item Manager`窗口的`Edit Scene`来重新打开它。
-
 # 编辑Item场景
+一旦场景创建完成，你可以点击`Item Manager`窗口的`Edit Scene`来重新打开它。
 在Hierarchy窗口，你可以看到以下两个场景:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180242243-8f117a34-deb0-4fde-b1ba-82b29639ad21.png)
@@ -50,9 +52,11 @@
 **AliveDesktop** `[必要]`:该场景的主控制器。它有以下组件:
 * AD_AliveDesktop`[必要]`: 标记该物体为AliveDesktop单例。
 
-**ShellController** `[必要]`:管理环境设置。它有以下组件:
+**ShellController** `[必要]`:Shell Item的控制器。它有以下组件:
 * AD_DefaultShellController (或IAD_ShellController的子类) `[必要]`: 自定义ShellItem的生成规则（如生成区域、生成间隔）。
 
+**DecorationController** `[必要]`:Decoration Item的控制器。它有以下组件:
+* AD_DefaultDecorationController (或IAD_DecorationController的子类) `[必要]`: 自定义DecorationItem的生成规则（如生成区域、生成间隔）。
 
 **EnvironmentController** `[可选]`:管理环境设置。它有以下组件:
 * AD_DefaultEnvironmentController (或IAD_EnvironmentController的子类) `[必要]`: 自定义环境设置(如灯光、天空盒或反射等)。
@@ -66,7 +70,6 @@
 **PD Group** `[可选]`: 如果你想为用户提供可配置/存储的数据，你需要在该物体下增加带指定PersistentData组件的子物体:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180240805-162a71e1-d93d-4f93-8669-b3beebd9617e.png)
-
 
 ## AliveDesktopHub_Simulator场景
 
