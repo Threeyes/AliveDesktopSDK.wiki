@@ -1,3 +1,32 @@
+# 简介
+本SDK可以导出2种Item：场景（Scene）或模型（Model），通过`Item Manager`窗口的`Type`枚举可切换类型。每种Item里面都可包含`资源文件`，后面会详细介绍。用户同时只能加载一个场景Item，但可加载多个模型Item。
+
+## 场景Item
+场景Item包含主场景及`资源文件`，可以通过这类Item为用户提供各种奇特的环境。以[海洋](https://steamcommunity.com/sharedfiles/filedetails/?id=3125768276)Item为例，主场景为广阔的海洋，`资源文件`为替代桌面图标的物体（如船、宝箱）、装饰物体（如鸭子）、及背景动态物体（如基于Flocking算法运动的海鸥及鱼群）等：
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/Ocean_Floating.gif)
+
+注意：
+* 此类Item中的`资源文件`通常与该场景有较强的关联，或使用了自定义的代码组件。如果`资源文件`为通用素材，建议通过模型Item的方式单独打包。
+
+## 模型Item
+模型Item仅包含`资源文件`，通常为同一系列资源的合集（如建筑模块、环境特效、交通工具），这些资源可供用户在不同场景中使用。以[低多边形建筑模块](http://steamcommunity.com/sharedfiles/filedetails/?id=3192786444)Item为例，其基于Unity商店中的免费素材[Low Poly Buildings - Full Pack](https://assetstore.unity.com/packages/3d/environments/urban/low-poly-buildings-full-pack-115140)制作，该素材提供了搭建城市所需的建筑、道路、载具等模块：
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240320172331.png)
+
+
+## 资源文件
+资源文件主要为用于场景中提供装饰或交互的prefab，有以下几类：
+* 壳物体（ShellItem）：此类物体用于替代桌面图标（如文件、文件夹、快捷方式），能够以文本、贴图等形式呈现对应图标的名称、预览图。
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240319232123.png)
+
+* 装饰物体（DecorationItem）：此类物体不与桌面图标绑定，可供用户在运行时添加/删除。有以下两类：
+>* 静态装饰物：可提供基础的装饰功能，如桌子、墙面等；
+>* 可交互装饰物：可供玩家进行交互，如下图的玩具车：
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
+
+
 # 创建Item场景
 点击`Item Manager`窗口的`Create Scene`按钮，会弹出来一个`Select Template`窗口，这里提供了常用的Item模板场景，在左侧选中符合的一项然后点击`Create`按键，一个新的`Entry.unity`场景文件及相关资源将会被克隆并存储在`[Item根目录]/Scenes`目录下。
 
