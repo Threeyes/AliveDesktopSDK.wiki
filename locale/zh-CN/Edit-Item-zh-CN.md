@@ -80,9 +80,9 @@
 
 注意：
 
-* 如果找不到该场景，你可以点击菜单的 `Alive Desktop/Add Simulator Scene`按钮叠加打开该场景。
+* 如果找不到该场景，你可以点击顶部菜单的 `Alive Desktop/Add Simulator Scene`按钮叠加打开该场景。
 * 该场景资源默认存储在**只读**的Pacakge文件夹下，你需要先在 `PacakgeManager`窗口[导入或更新](Setup-SDK-zh-CN)相关的 `Simulator`资源才能正常打开。
-* 模拟器支持PC/VR模式运行，可通过顶部菜单 `Alive Desktop/Set Platform Mode`切换。
+* 模拟器支持PC/VR模式运行，可通过顶部菜单的 `Alive Desktop/Set Platform Mode`切换。
 * 在PC模式运行时，由XRI的[XR Device Simulator](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@2.5/manual/samples-xr-device-simulator.html)模块模拟VR操控，可展开左下角的 `XR Device Simulator`UI查看操作提示：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321102630.png)
@@ -117,7 +117,7 @@
 
 ## 壳/装饰物体
 
-有两类物体比较特殊，他们主要提供给用户编辑使用：
+以下两类Prefab物体比较特殊，他们主要提供给用户编辑使用：
 
 * `壳物体（Shell Item）`：此类物体用于替代桌面图标（如文件、文件夹、快捷方式），能够以文本、贴图等形式呈现对应图标的信息。如下图，该帆船模型代替了桌面的 `此电脑`图标，船名对应图标的名称，船帆图案对应图标的预览图，用户可以进入编辑模式修改其内容：
 
@@ -134,9 +134,35 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
 
-壳/装饰物体本质为Prefab，通过AD_SOXXXPrefabInfo类型的ScriptableObject文件保存其名称、预览图等信息：
+
+### 初始化
+如需初始化`壳/装饰物体`，请在`Project`窗口中选中对应的Prefab，然后点击顶部菜单`Alive Desktop/Init Select`中合适的选项，SDK将会为其添加必须的组件：
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321105909.png)
+
+部分组件是必须包含的，否则会出现无法正常序列化等问题，说明如下：
+* `AD_DefaultShellItem/AD_DefaultDecorationItem`：标记该物体为`壳/装饰物体`
+* `RuntimeSerializable_GameObject`：管理物体的整体序列化数据
+* `RuntimeSerializable_Transform`：管理物体的Transform组件序列化数据
+
+为了方便用户摆放，建议物体按照以下规则设计：
+
+* 物体与真实世界的尺寸一致（注意：Unity中的1单位对应真实世界的1米）；
+* 根物体的缩放值为1；
+* 根物体的锚点在物体的底部，局部X/Y/Z轴分别对应物体的右/上/前方（基于Unity坐标系）：
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
+
+### 存储元数据
+
+为了将`壳/装饰物体`提供给用户使用，需要通过AD_SOXXXPrefabInfo类型的ScriptableObject文件保存其Prefab的引用，以及其名称、预览图等元数据：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321103909.png)
+
+如需创建AD_SOXXXPrefabInfo资源，可选中`Project`窗口中对应的`壳/装饰物体`，点击顶部菜单`Alive Desktop/Create PrefabInfo`中合适的选项
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106909.png)
+
 
 多个AD_SOXXXPrefabInfo可以整合到一个AD_SOXXXPrefabInfoGroupo类型的ScriptableObject文件中。
 
@@ -152,20 +178,13 @@ flowchart LR;
 
 注意：
 
-* 程序运行时会扫描Item导出包的所有AD_SOXXXPrefabInfoGroupo类型的资源，从而列出对应的壳/装饰物体。
+* 程序运行时会扫描Item导出包的所有AD_SOXXXPrefabInfoGroupo类型的资源，从而列出对应的`壳/装饰物体`。
+
 
 【Todo：介绍如何通过资源创建对应的资源文件】
 -通过脑图展示App读取PrefabInfo的流程
 -创建PrefabInfo（通过菜单创建）
 -创建PrefabInfoGroup（可以手动拖拽，或者针对指定文件夹一键初始化）
-
-物体摆放规则：
-
-* 根物体的锚点需要在物体的底部，局部X/Y/Z轴分别对应物体的右/上/前方：
-
-![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
-
-【Todo：说明构建资源文件的规则】
 
 ## Adavance
 
