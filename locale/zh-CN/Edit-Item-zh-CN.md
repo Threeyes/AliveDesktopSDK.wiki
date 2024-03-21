@@ -50,11 +50,11 @@
 
 **ShellController** `[必要]`:Shell Item的控制器。它有以下组件:
 
-* AD_DefaultShellController (或IAD_ShellController的子类) `[必要]`: 自定义ShellItem的生成规则（如生成区域、生成间隔）。
+* AD_DefaultShellController (或IAD_ShellController的子类) `[必要]`: 自定义`壳`物体的生成规则（如生成区域、生成间隔）。
 
 **DecorationController** `[必要]`:Decoration Item的控制器。它有以下组件:
 
-* AD_DefaultDecorationController (或IAD_DecorationController的子类) `[必要]`: 自定义DecorationItem的生成规则（如生成区域、生成间隔）。
+* AD_DefaultDecorationController (或IAD_DecorationController的子类) `[必要]`: 自定义`装饰`物体的生成规则（如生成区域、生成间隔）。
 
 **EnvironmentController** `[可选]`:管理环境设置。它有以下组件:
 
@@ -153,22 +153,25 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
 
-### 存储元数据
+### AD_SOXXXPrefabInfo
 
 为了将`壳/装饰物体`提供给用户使用，需要通过AD_SOXXXPrefabInfo类型的ScriptableObject文件保存其Prefab的引用，以及其名称、预览图等元数据：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321103909.png)
 
-如需创建AD_SOXXXPrefabInfo资源，可选中`Project`窗口中对应的`壳/装饰物体`，点击顶部菜单`Alive Desktop/Create PrefabInfo`中合适的选项
+如需创建AD_SOXXXPrefabInfo文件，可选中`Project`窗口中对应的`壳/装饰物体`Prefab，点击顶部菜单`Alive Desktop/Create PrefabInfo`中合适的选项，SDK将会自动基于所有选中Prefab的名称、预览图等数据，在 `[父文件夹]/PrefabInfo`目录生成对应的资源：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106909.png)
 
-
-多个AD_SOXXXPrefabInfo可以整合到一个AD_SOXXXPrefabInfoGroupo类型的ScriptableObject文件中。
+### AD_SOXXXPrefabInfoGroup
+AD_SOXXXPrefabInfoGroup类型的ScriptableObject文件可用于存储多个AD_SOXXXPrefabInfo，以便将相似的`壳/装饰物体`整合在一起，可以理解为合集（如室内装饰合集、音频可视化合集），如下图：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321104909.png)
 
-它们的关系如下：
+如需创建AD_SOXXXPrefabInfoGroup文件，请在`Project`窗口的空白处点击右键，选择`Create/Alive Desktop/PrefabInfo`中的`ShellItemGroup`或`DecorationItemGroup`选项，然后SDK会生成对应的文件。在`Project`窗口选中生成的文件，就能在`Inspector`窗口中设置其标题（Title），AD_SOXXXPrefabInfo清单（ListData）。你也可以在`Inspector`窗口对该组件右键并选中`InitUsingCurFolder`，SDK就会自动搜索该文件所在文件夹下的所有AD_SOXXXPrefabInfo并添加到ListData字段中。
+
+
+以上几种文件的的关系如下：
 
 ```mermaid
 flowchart LR;
@@ -178,11 +181,12 @@ flowchart LR;
 
 注意：
 
-* 程序运行时会扫描Item导出包的所有AD_SOXXXPrefabInfoGroupo类型的资源，从而列出对应的`壳/装饰物体`。
+* 程序运行时会扫描Item导出包中所有AD_SOXXXPrefabInfoGroup类型的资源，从而列出对应的`壳/装饰物体`。
+* 每个Item可包含多个AD_SOXXXPrefabInfoGroup文件。
 
 
 【Todo：介绍如何通过资源创建对应的资源文件】
--通过脑图展示App读取PrefabInfo的流程
++通过脑图展示App读取PrefabInfo的流程
 -创建PrefabInfo（通过菜单创建）
 -创建PrefabInfoGroup（可以手动拖拽，或者针对指定文件夹一键初始化）
 
