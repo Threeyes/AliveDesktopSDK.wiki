@@ -1,6 +1,6 @@
 # 简介
 
-本SDK可以导出2种Item：场景（Scene）或模型（Model），通过 `Item Manager`窗口的 `Type`枚举可切换类型。每种Item里面都可包含 `资源文件（Assets）`，后面会详细介绍。用户一次只能加载一个场景Item，但可额外加载多个模型Item。
+本SDK可以导出2种Item：场景（Scene）或模型（Model），通过 `Item Manager`窗口的 `Type`枚举可切换类型。每种Item里面都可包含 `资源文件（Assets）`，后面会详细介绍。应用一次只能加载一个场景Item，但可额外加载多个模型Item。
 
 | Item Type | Content       |
 | :-------- | :------------ |
@@ -15,7 +15,7 @@
 
 注意：
 
-* 此类Item中的 `资源文件`通常与其场景有较强的关联性（如仅存在海洋中的漂浮物），或使用了自定义的代码组件。如果 `资源文件`为通用素材，建议挪到单独的模型Item中打包，以便更多场景能够使用到。
+* 此类Item中的 `资源文件`通常与其主场景有较强的关联性（如仅存在海洋中的漂浮物），或使用了自定义的代码组件。如果 `资源文件`为通用素材，建议挪到单独的模型Item中打包，以便更多场景能够使用到。
 
 ## 模型Item
 
@@ -23,7 +23,7 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240320172331.png)
 
-# 创建及编辑场景Item的主场景
+# 场景Item的主场景
 
 如果Item的类型是场景，则需要为其添加一个主场景才能正常打包。点击 `Item Manager`窗口的 `Create Scene`按钮，会弹出来一个标题为 `Select Template...`的场景模板窗口，这里提供了常用的Item模板场景，在左侧选中符合的一项然后点击 `Create`按键，一个新的 `Entry.unity`场景文件及相关资源将会被克隆并存储在 `[Item根目录]/Scenes`目录下。
 
@@ -111,7 +111,7 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180350007-1be6bea9-72da-41bc-b3b0-5401e710603c.png)
 
-# 生成及管理资源文件
+# 资源文件
 
 资源文件主要由各种素材构成，如Prefab、模型、贴图、音频等。
 
@@ -134,28 +134,28 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
 
+### 初始化Prefab
 
-### 初始化
 如需初始化`壳/装饰物体`，请在`Project`窗口中选中对应的Prefab，然后点击顶部菜单`Alive Desktop/Init Select`中合适的选项，SDK将会为其添加必须的组件：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321105909.png)
 
 部分组件是必须包含的，否则会出现无法正常序列化等问题，说明如下：
-* `AD_DefaultShellItem/AD_DefaultDecorationItem`：标记该物体为`壳/装饰物体`
-* `RuntimeSerializable_GameObject`：管理物体的整体序列化数据
-* `RuntimeSerializable_Transform`：管理物体的Transform组件序列化数据
 
-为了方便用户摆放，建议物体按照以下规则设计：
+* `AD_DefaultShellItem/AD_DefaultDecorationItem`：标记该物体为`壳/装饰物体`。
+* `RuntimeSerializable_GameObject`：管理物体的整体序列化数据。
+* `RuntimeSerializable_Transform`：管理物体的Transform组件序列化数据。
 
-* 物体与真实世界的尺寸一致（注意：Unity中的1单位对应真实世界的1米）；
-* 根物体的缩放值为1；
-* 根物体的锚点在物体的底部，局部X/Y/Z轴分别对应物体的右/上/前方（基于Unity坐标系）：
+为了方便用户使用，建议物体按照以下规则制作：
+
+* 根物体的缩放值为1，整体与真实世界的尺寸一致（Unity中的1单位对应真实世界的1米）；
+* 根物体的锚点放在物体的底部，其局部X/Y/Z轴分别对应物体的右/上/前方（基于Unity坐标系）：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
 
 ### AD_SOXXXPrefabInfo
 
-为了将`壳/装饰物体`提供给用户使用，需要通过AD_SOXXXPrefabInfo类型的ScriptableObject文件保存其Prefab的引用，以及其名称、预览图等元数据：
+AD_SOXXXPrefabInfo类型的ScriptableObject文件用于存储`壳/装饰物体`的Prefab引用、标题及预览图等元数据：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321103909.png)
 
@@ -164,14 +164,14 @@
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106909.png)
 
 ### AD_SOXXXPrefabInfoGroup
-AD_SOXXXPrefabInfoGroup类型的ScriptableObject文件可用于存储多个AD_SOXXXPrefabInfo，以便将相似的`壳/装饰物体`整合在一起，可以理解为合集（如室内装饰合集、音频可视化合集），如下图：
+
+AD_SOXXXPrefabInfoGroup类型的ScriptableObject文件可用于存储多个AD_SOXXXPrefabInfo，可用于将相似的`壳/装饰物体`整合在一起变为合集，如下图的音频可视化合集：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321104909.png)
 
-如需创建AD_SOXXXPrefabInfoGroup文件，请在`Project`窗口的空白处点击右键，选择`Create/Alive Desktop/PrefabInfo`中的`ShellItemGroup`或`DecorationItemGroup`选项，然后SDK会生成对应的文件。在`Project`窗口选中生成的文件，就能在`Inspector`窗口中设置其标题（Title），AD_SOXXXPrefabInfo清单（ListData）。你也可以在`Inspector`窗口对该组件右键并选中`InitUsingCurFolder`，SDK就会自动搜索该文件所在文件夹下的所有AD_SOXXXPrefabInfo并添加到ListData字段中。
+如需创建AD_SOXXXPrefabInfoGroup文件，请在`Project`窗口的空白处点击右键，选择`Create/Alive Desktop/PrefabInfo`中的`ShellItemGroup`或`DecorationItemGroup`选项，SDK就会生成对应的文件。在`Project`窗口选中生成的文件，就能在`Inspector`窗口中设置其标题（Title）及AD_SOXXXPrefabInfo列表（ListData）。你也可以在`Inspector`窗口对该组件右键并选中`InitUsingCurFolder`，SDK就会自动搜索该文件所在文件夹下的所有AD_SOXXXPrefabInfo并添加到ListData字段中。
 
-
-以上几种文件的的关系如下：
+上述几种文件的关系如下：
 
 ```mermaid
 flowchart LR;
@@ -181,20 +181,5 @@ flowchart LR;
 
 注意：
 
-* 程序运行时会扫描Item导出包中所有AD_SOXXXPrefabInfoGroup类型的资源，从而列出对应的`壳/装饰物体`。
-* 每个Item可包含多个AD_SOXXXPrefabInfoGroup文件。
-
-
-【Todo：介绍如何通过资源创建对应的资源文件】
-+通过脑图展示App读取PrefabInfo的流程
--创建PrefabInfo（通过菜单创建）
--创建PrefabInfoGroup（可以手动拖拽，或者针对指定文件夹一键初始化）
-
-## Adavance
-
-【增加XR自定义组件的使用】（提示用户查看SDK或ModUploader以便更好的了解使用方法）：
--RigAttach
--XRHinge等
--XRGrabXXX
--XRSocket
-
+* 程序运行时会扫描Item包中所有AD_SOXXXPrefabInfoGroup类型的资源，从而列出对应的`壳/装饰物体`。
+* 每个Item包内可包含多个AD_SOXXXPrefabInfoGroup文件。
