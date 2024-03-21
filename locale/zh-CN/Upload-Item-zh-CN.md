@@ -8,4 +8,4 @@
 
 # 注意
 * 单击`Open Url`按钮可打开该Item在Workshop的页面。
-* 当你第一次上传项目时，Item的“Steam Workshop”页面将会打开，里面包含协议信息，除非你同意该Steam Workshop法律协议（单击[此处](https://partner.steamgames.com/doc/features/workshop/implementation#Legal)了解更多细节），否则Item会保持隐藏状态。
+* 当你第一次上传项目时，Item的“Steam Workshop”页面将会打开，里面包含协议信息。除非你同意Steam Workshop的法律协议（单击[此处](https://partner.steamgames.com/doc/features/workshop/implementation#Legal)了解更多细节），否则Woroshop上的Item会保持隐藏状态（也就是其他用户不可见的状态）。

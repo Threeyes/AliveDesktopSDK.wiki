@@ -2,6 +2,7 @@
 
 本SDK可以导出2种Item：场景（Scene）或模型（Model），通过 `Item Manager`窗口的 `Type`枚举可切换类型。每种Item里面都可包含 `资源文件（Assets）`，后面会详细介绍。应用一次只能加载一个场景Item，但可额外加载多个模型Item。
 
+
 | Item Type | Content       |
 | :-------- | :------------ |
 | Scene     | Scene，Assets |
@@ -83,7 +84,7 @@
 * 如果找不到该场景，你可以点击顶部菜单的 `Alive Desktop/Add Simulator Scene`按钮叠加打开该场景。
 * 该场景资源默认存储在**只读**的Pacakge文件夹下，你需要先在 `PacakgeManager`窗口[导入或更新](Setup-SDK-zh-CN)相关的 `Simulator`资源才能正常打开。
 * 模拟器支持PC/VR模式运行，可通过顶部菜单的 `Alive Desktop/Set Platform Mode`切换。
-* 在PC模式运行时，由XRI的[XR Device Simulator](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@2.5/manual/samples-xr-device-simulator.html)模块模拟VR操控，可展开左下角的 `XR Device Simulator`UI查看操作提示：
+* 在PC模式运行时，由XRI的[XR Device Simulator](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@2.5/manual/samples-xr-device-simulator.html)模块提供键鼠模拟VR输入的功能，可展开左下角的 `XR Device Simulator`UI查看操作提示：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321102630.png)
 
@@ -146,7 +147,7 @@
 * `RuntimeSerializable_GameObject`：管理物体的整体序列化数据。
 * `RuntimeSerializable_Transform`：管理物体的Transform组件序列化数据。
 
-为了方便用户使用，建议物体按照以下规则制作：
+物体的制作规范：
 
 * 根物体的缩放值为1，整体与真实世界的尺寸一致（Unity中的1单位对应真实世界的1米）；
 * 根物体的锚点放在物体的底部，其局部X/Y/Z轴分别对应物体的右/上/前方（基于Unity坐标系）：
@@ -159,7 +160,7 @@ AD_SOXXXPrefabInfo类型的ScriptableObject文件用于存储`壳/装饰物体`�
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321103909.png)
 
-如需创建AD_SOXXXPrefabInfo文件，可选中`Project`窗口中对应的`壳/装饰物体`Prefab，点击顶部菜单`Alive Desktop/Create PrefabInfo`中合适的选项，SDK将会自动基于所有选中Prefab的名称、预览图等数据，在 `[父文件夹]/PrefabInfo`目录生成对应的资源：
+如需创建AD_SOXXXPrefabInfo文件，可选中`Project`窗口中对应的`壳/装饰物体`Prefab，点击顶部菜单`Alive Desktop/Create PrefabInfo`中合适的选项，SDK将会自动基于所有选中Prefab的名称、预览图等数据，在 `[父文件夹]/PrefabInfo`目录生成对应的文件：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106909.png)
 
