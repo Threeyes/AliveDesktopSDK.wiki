@@ -1,3 +1,8 @@
+# SDK内置模块
+SDK内置了以下模块，可加快开发进度，减少重复编程产生的痛苦情绪。
+
+## 通用模块
+
 **EventPlayer**: 该模块扩展了Unity内置的事件系统，提供了针对延迟、重复、倒计时等功能组件，你可以打开`PackageManager`窗口并导入`AliveCursorSDK/EventPlayer`案例来了解更多。
 EventPlayer是本人发布到[Unity官方商店](https://assetstore.unity.com/packages/tools/visual-scripting/event-player-116731)的插件之一，经过数年迭代已经较为稳定易用。
 
@@ -13,3 +18,8 @@ EventPlayer是本人发布到[Unity官方商店](https://assetstore.unity.com/pa
 * **AC_CursorAppearanceBehaviour/AC_CursorAppearanceBehaviourCollection**:监听系统光标外形（显隐或更换指针样式）
 
 **PersistentData_XXX**：该模块将场景中的部分字段暴露给用户，方便他们进行自定义设置。如需使用该模块，你需要创建一个挂有`PersistentData_XXX`组件并设置好相应字段（如Key、dataOption及事件回调等）的游戏对象，并且使其作为`PD Group`游戏对象的子物体（如果没有此物体就新建一个）。
+
+## Item专用模块
+针对Item开发的模块组件可以在`Packages/AliveDesktopSDK/Threeyes/Plugins/ThreeyesPluginExpert/Module/Steamworks/Mod/Feature`目录下找到，里面提供了常见的控制器（如音频可视化控制器、系统时间同步控制器等）：
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106630.png)

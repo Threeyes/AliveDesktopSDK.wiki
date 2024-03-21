@@ -1,4 +1,4 @@
-SDK集成了由Unity官方或其他开发者提供的第三方插件，你可以在`Packages/AliveCursorSDK/Threeyes/Plugins`目录或`PackageManager`窗口中找到它们，以下是清单:
+SDK集成了由Unity官方或其他优秀开发者提供的第三方插件，你可以在`Packages/AliveDesktopSDK/Threeyes/Plugins`目录或`PackageManager`窗口中找到它们，以下是清单:
 * **[DoTween](https://github.com/Demigiant/dotween)**: _C#动画引擎。_
 * **[SplineMesh](https://github.com/methusalah/SplineMesh)**: _使用贝塞尔曲线实时创建曲线内容。_
 * **[Deform](https://github.com/keenanwoodall/Deform)**: _功能齐全的变形器系统。_
@@ -10,7 +10,7 @@ SDK集成了由Unity官方或其他开发者提供的第三方插件，你可以
 * **[ProBuilder](https://docs.unity3d.com/Packages/com.unity.probuilder@5.0/manual/index.html)**: _在Unity中构建、编辑和纹理自定义几何体。_
 * **[Shader Graph](https://docs.unity3d.com/Packages/com.unity.shadergraph@12.1/manual/index.html)**: _可视化着色器编辑工具。_
 * **[TextMeshPro](https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/index.html)**: _Unity的最终文本解决方案。_
->* 注意: TextMeshPro内置的`LiberationSans`字库不支持特定字符（如中文），因此建议各位使用`Packages/AliveCursorSDK/Threeyes/Plugins/TextMesh Pro`目录下的`NotoSansSC`字库代替，该字库更为完善。
+>* 注意: TextMeshPro内置的`LiberationSans`字库不支持特定字符（如中文），因此建议各位使用`Packages/AliveDesktopSDK/Threeyes/Plugins/TextMesh Pro`目录下的`NotoSansSC`字库代替，该字库更为完善。
 * **[Timeline](https://docs.unity3d.com/Packages/com.unity.timeline@1.6/manual/index.html)**: _创建电影内容、游戏播放序列、音频序列和复杂粒子效果。_
 * **[Visual Effect Graph](https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@12.1/manual/index.html)**: _基于节点的可视化效果编辑器，它允许你编写直接在GPU上模拟的下一代视觉效果。_
 >* 参考项目: [VisualEffectGraph-Samples](https://github.com/Unity-Technologies/VisualEffectGraph-Samples)及[SpaceshipDemo](https://github.com/Unity-Technologies/SpaceshipDemo)。
