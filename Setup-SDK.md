@@ -1,6 +1,6 @@
 # Setup
-You can update the latest version of `AliveCursorSDK` via `Package Manager` window.
+You can update `AliveDesktopSDK` in the `Package Manager` window.
 
-If this is your first time to import this SDK, or you had update to a newer version, you also need to import the latest `Simulator` assets by clicking the `Import/Update` button:
+If you are importing this SDK for the first time, or upgrading to a newer version, you also need to click the `Import/Update` button in this window to import the `Simulator` assets, which contain the necessary resources for development:
 
-![Import Samples](https://github.com/Threeyes/AliveCursorSDK/wiki/images/180657073-19563dbd-3046-434f-8274-84030f995ced.png)
+![Import Samples](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180657073-19563dbd-3046-434f-8274-84030f995ced.png)

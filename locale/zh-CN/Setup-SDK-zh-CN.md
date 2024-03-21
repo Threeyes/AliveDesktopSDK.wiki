@@ -1,4 +1,4 @@
-# 设置
+# SDK初次使用
 你可以在`Package Manager`窗口更新`AliveDesktopSDK`.
 
 如果你是第一次导入此SDK，或者升级到更新版本，那么你还需要在此窗口中点击`Import/Update`按钮来导入`Simulator`资源，里面包含了开发必须的资源：
