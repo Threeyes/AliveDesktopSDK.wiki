@@ -1,7 +1,6 @@
 # 简介
 
-本SDK可以导出2种Item：场景（Scene）或模型（Model），通过`Item Manager`窗口的`Type`枚举可切换类型。每种Item里面都可包含`资源文件（Assets）`，后面会详细介绍。用户一次只能加载一个场景Item，但可额外加载多个模型Item。
-
+本SDK可以导出2种Item：场景（Scene）或模型（Model），通过 `Item Manager`窗口的 `Type`枚举可切换类型。每种Item里面都可包含 `资源文件（Assets）`，后面会详细介绍。用户一次只能加载一个场景Item，但可额外加载多个模型Item。
 
 | Item Type | Content       |
 | :-------- | :------------ |
@@ -10,27 +9,27 @@
 
 ## 场景Item
 
-场景Item包含主场景及`资源文件`，可以通过这类Item为用户提供各种奇特的环境。以[海洋](https://steamcommunity.com/sharedfiles/filedetails/?id=3125768276)Item为例，主场景为广阔的海洋，`资源文件`为替代桌面图标的物体（如船、宝箱）、装饰物体（如鸭子）、及背景动态物体（如基于Flocking算法运动的海鸥及鱼群）等：
+场景Item包含主场景及 `资源文件`，可以通过这类Item为用户提供各种奇特的环境。以[海洋](https://steamcommunity.com/sharedfiles/filedetails/?id=3125768276)Item为例，主场景为广阔的海洋，`资源文件`为替代桌面图标的物体（如船、宝箱）、装饰物体（如鸭子）、及背景动态物体（如基于Flocking算法运动的海鸥及鱼群）等：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/Ocean_Floating.gif)
 
 注意：
 
-* 此类Item中的`资源文件`通常与其场景有较强的关联性（如仅存在海洋中的漂浮物），或使用了自定义的代码组件。如果`资源文件`为通用素材，建议挪到单独的模型Item中打包，以便更多场景能够使用到。
+* 此类Item中的 `资源文件`通常与其场景有较强的关联性（如仅存在海洋中的漂浮物），或使用了自定义的代码组件。如果 `资源文件`为通用素材，建议挪到单独的模型Item中打包，以便更多场景能够使用到。
 
 ## 模型Item
 
-模型Item仅包含`资源文件`，通常为同一系列资源的合集（如建筑模块、环境特效、交通工具），这些资源可供用户在不同场景中使用。以[低多边形建筑模块](http://steamcommunity.com/sharedfiles/filedetails/?id=3192786444)Item为例，该Item基于Unity商店中的免费资源包[Low Poly Buildings - Full Pack](https://assetstore.unity.com/packages/3d/environments/urban/low-poly-buildings-full-pack-115140)制作，提供了搭建城市所需的建筑、道路、载具等模块：
+模型Item仅包含 `资源文件`，通常为同一系列资源的合集（如建筑模块、环境特效、交通工具），这些资源可供用户在不同场景中使用。以[低多边形建筑模块](http://steamcommunity.com/sharedfiles/filedetails/?id=3192786444)Item为例，该Item基于Unity商店中的免费资源包[Low Poly Buildings - Full Pack](https://assetstore.unity.com/packages/3d/environments/urban/low-poly-buildings-full-pack-115140)制作，提供了搭建城市所需的建筑、道路、载具等模块：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240320172331.png)
 
 # 创建及编辑场景Item的主场景
 
-如果Item的类型是场景，则需要为其添加一个主场景才能正常打包。点击`Item Manager`窗口的`Create Scene`按钮，会弹出来一个标题为`Select Template...`的场景模板窗口，这里提供了常用的Item模板场景，在左侧选中符合的一项然后点击`Create`按键，一个新的`Entry.unity`场景文件及相关资源将会被克隆并存储在`[Item根目录]/Scenes`目录下。
+如果Item的类型是场景，则需要为其添加一个主场景才能正常打包。点击 `Item Manager`窗口的 `Create Scene`按钮，会弹出来一个标题为 `Select Template...`的场景模板窗口，这里提供了常用的Item模板场景，在左侧选中符合的一项然后点击 `Create`按键，一个新的 `Entry.unity`场景文件及相关资源将会被克隆并存储在 `[Item根目录]/Scenes`目录下。
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180113936-758112c6-e383-4e58-9c79-f1889675e8d5.png)
 
-一旦主场景创建完成，你可以点击`Item Manager`窗口的`Edit Scene`来重新打开它。
+一旦主场景创建完成，你可以点击 `Item Manager`窗口的 `Edit Scene`来重新打开它。
 在Hierarchy窗口，你可以看到以下两个场景:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180242243-8f117a34-deb0-4fde-b1ba-82b29639ad21.png)
@@ -43,11 +42,11 @@
 
 ### 游戏对象及组件
 
-该场景可能包含以下游戏对象，其中带`[必要]`标识代表该游戏对象必须包含在该场景中（或组件必须附着在游戏对象中）， 带`[可选]`标识代表可选项，应用已经提供默认实现，仅当开发者认为需要提供重载实现或打算公开给用户修改时才自行添加:
+该场景可能包含以下游戏对象，其中带 `[必要]`标识代表该游戏对象必须包含在该场景中（或组件必须附着在游戏对象中）， 带 `[可选]`标识代表可选项，应用已经提供默认实现，仅当开发者认为需要提供重载实现或打算公开给用户修改时才自行添加:
 
 **AliveDesktop** `[必要]`:该场景的主控制器。它有以下组件:
 
-* AD_AliveDesktop`[必要]`: 标记该物体为AliveDesktop单例。
+* AD_AliveDesktop `[必要]`: 标记该物体为AliveDesktop单例。
 
 **ShellController** `[必要]`:Shell Item的控制器。它有以下组件:
 
@@ -81,10 +80,10 @@
 
 注意：
 
-* 如果找不到该场景，你可以点击菜单的`Alive Desktop/Add Simulator Scene`按钮叠加打开该场景。
-* 该场景资源默认存储在**只读**的Pacakge文件夹下，你需要先在`PacakgeManager`窗口[导入或更新](Setup-SDK-zh-CN)相关的`Simulator`资源才能正常打开。
-* 模拟器支持PC/VR模式运行，可通过顶部菜单`Alive Desktop/Set Platform Mode`切换。
-* 在PC模式运行时，由XRI的[XR Device Simulator](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@2.5/manual/samples-xr-device-simulator.html)模块模拟VR操控，可展开左下角的`XR Device Simulator`UI查看操作提示：
+* 如果找不到该场景，你可以点击菜单的 `Alive Desktop/Add Simulator Scene`按钮叠加打开该场景。
+* 该场景资源默认存储在**只读**的Pacakge文件夹下，你需要先在 `PacakgeManager`窗口[导入或更新](Setup-SDK-zh-CN)相关的 `Simulator`资源才能正常打开。
+* 模拟器支持PC/VR模式运行，可通过顶部菜单 `Alive Desktop/Set Platform Mode`切换。
+* 在PC模式运行时，由XRI的[XR Device Simulator](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@2.5/manual/samples-xr-device-simulator.html)模块模拟VR操控，可展开左下角的 `XR Device Simulator`UI查看操作提示：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321102630.png)
 
@@ -92,11 +91,11 @@
 
 ### SystemManager Group （处理系统数据及事件）
 
-* **SystemAudioManager**: 进行系统音频采样，主要用于音频可视化。该物体有一个`AudioSource`组件，可以设置不同的音频源进行调试。如果你想在运行时播放/暂停音频，可以单击Hierarchy窗口中该物体右侧的ToggleUI进行切换。
+* **SystemAudioManager**: 进行系统音频采样，主要用于音频可视化。该物体有一个 `AudioSource`组件，可以设置不同的音频源进行调试。如果你想在运行时播放/暂停音频，可以单击Hierarchy窗口中该物体右侧的ToggleUI进行切换。
 
 ### SettingManager Group (处理用户设置)
 
-* **CommonSettingManager**: 管理程序的通用设置。当程序运行后，如果你更改了`AD_CommonSettingManagerSimulator`组件的相关字段，那么程序将会发送对应的事件。
+* **CommonSettingManager**: 管理程序的通用设置。当程序运行后，如果你更改了 `AD_CommonSettingManagerSimulator`组件的相关字段，那么程序将会发送对应的事件。
 * ModManager Group (处理程序数据及事件)
 * **EnvironmentManager**: 管理环境设置。
 * **PostProcessingManager**: 管理PostProcessing设置。
@@ -108,7 +107,7 @@
 
 ### AssistantManager
 
-该物体组主要提供调试功能，相关配置信息存储在`Assets/Resources/Threeyes/SteamworksEditorSetting.asset`文件中:
+该物体组主要提供调试功能，相关配置信息存储在 `Assets/Resources/Threeyes/SteamworksEditorSetting.asset`文件中:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180350007-1be6bea9-72da-41bc-b3b0-5401e710603c.png)
 
@@ -120,7 +119,7 @@
 
 有两类物体比较特殊，他们主要提供给用户编辑使用：
 
-* `壳物体（Shell Item）`：此类物体用于替代桌面图标（如文件、文件夹、快捷方式），能够以文本、贴图等形式呈现对应图标的信息。如下图，该帆船模型代替了桌面的`此电脑`图标，船名对应图标的名称，船帆图案对应图标的预览图，用户可以进入编辑模式修改其内容：
+* `壳物体（Shell Item）`：此类物体用于替代桌面图标（如文件、文件夹、快捷方式），能够以文本、贴图等形式呈现对应图标的信息。如下图，该帆船模型代替了桌面的 `此电脑`图标，船名对应图标的名称，船帆图案对应图标的预览图，用户可以进入编辑模式修改其内容：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240319232123.png)
 
@@ -135,19 +134,30 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
 
+壳/装饰物体本质为Prefab，通过AD_SOXXXPrefabInfo类型的ScriptableObject文件保存其名称、预览图等信息：
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321103909.png)
+
+多个AD_SOXXXPrefabInfo可以整合到一个AD_SOXXXPrefabInfoGroupo类型的ScriptableObject文件中。
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321104909.png)
+
+它们的关系如下：
+
+```mermaid
+flowchart LR;
+    AD_SOXXXPrefabInfoGroup-->AD_SOXXXPrefabInfo1-->Prefab1;
+    AD_SOXXXPrefabInfoGroup-->AD_SOXXXPrefabInfo2-->Prefab2;
+```
+
+注意：
+
+* 程序运行时会扫描Item导出包的所有AD_SOXXXPrefabInfoGroupo类型的资源，从而列出对应的壳/装饰物体。
 
 【Todo：介绍如何通过资源创建对应的资源文件】
 -通过脑图展示App读取PrefabInfo的流程
 -创建PrefabInfo（通过菜单创建）
 -创建PrefabInfoGroup（可以手动拖拽，或者针对指定文件夹一键初始化）
-
-```mermaid
-graph TD;
-    SOXXXPrefabInfo-->B;
-    SOXXXPrefabInfo-->C;
-    B-->D;
-    C-->D;
-```
 
 物体摆放规则：
 
@@ -164,3 +174,4 @@ graph TD;
 -XRHinge等
 -XRGrabXXX
 -XRSocket
+
