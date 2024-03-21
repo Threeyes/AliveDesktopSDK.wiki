@@ -1,5 +1,5 @@
 欢迎查看AliveDesktop wiki.
-先按照这个[指南](https://github.com/Threeyes/AliveDesktopSDK)创建项目以及安装SDK，然后你就能创建和上传Item到躁动光标的[创意工坊](https://steamcommunity.com/app/2190810/workshop/)。
+先按照这个[指南](https://github.com/Threeyes/AliveDesktopSDK)创建项目以及安装SDK，然后你就能创建和上传Item到躁动桌面的[创意工坊](https://steamcommunity.com/app/2190810/workshop/)。
 
 # 注意
 * 后续章节提到的`Item`全称为`Workshop Item`，指代创意工坊的物体，对应日常游戏中使用的`Mod`。
