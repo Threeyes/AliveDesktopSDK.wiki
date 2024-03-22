@@ -1,20 +1,20 @@
-# EventPlayer
-This module will help you visual reorder, reorganize or deactive events, and execute them at desire time. You can open `PackageManager` window and import `AliveCursorSDK/EventPlayer` samples for more detail. 
+# Built-in SDK Modules
+The SDK includes the following modules to accelerate development and reduce the pain of repetitive programming.
 
-EventPlayer is one of my plugins published on [AssetStore](https://assetstore.unity.com/packages/tools/visual-scripting/event-player-116731), it has become relatively stable and easy to use. 
+## Common Modules
 
-# Action
-This module provdie some common action such as position tweening or value tweening, You can open `PackageManager` window and import `AliveCursorSKD/Action` samples for more detail. To use these module, you should create a specify `SOAction` asset, then create a gameobject with `EventPlayer_SOAction/AC_XXXBehaviour` Component using this asset. These actions are stored as asset file, so they have the following advantages:
-* Any runtime changes on editor mode will be saved.
-* You can share the same action asset across scenes.
-* You can use `ActionModifier_XXX` component to modify the output value.
-* You can expose the action asset to user via `PersistentData_SO` component.
+**EventPlayer**: This module extends Unity's built-in event system and provides components for handling delays, repetitions, countdowns, and more. You can open the `PackageManager` window and import the `AliveDesktopSDK/EventPlayer` sample to learn more.
+EventPlayer is one of the plugins I've published on the [Unity Asset Store](https://assetstore.unity.com/packages/tools/visual-scripting/event-player-116731). After several years of iteration, it has become stable and user-friendly.
 
-# AC_XXXBehaviour
-This module listen to specify callback and invoke related UnityEvent&Action:
-* **AC_CursorInputBehaviour/AC_CursorInputBehaviourCollection**: Listen to Mouse/Key input callback.
-* **AC_CursorStateBehaviour/AC_CursorStateBehaviourCollection**: Listen to cursor state changed callback.
-* **AC_CursorAppearanceBehaviour/AC_CursorAppearanceBehaviourCollection**: Listen to system cursor appearance changed callback.
+**Action**: This module offers common behaviors such as animation transitions and numeric transformations. You can open the `PackageManager` window and import the `AliveDesktopSDK/Action` sample to learn more. To use this module, create a specific `SOAction` asset first. Then, create a game object with the `EventPlayer_SOAction` component and use the SOAction asset. Because behaviors are stored as assets, they have the following advantages:
+* In editor mode, any runtime modifications are saved even after exiting play mode.
+* You can use the same behavior asset across different scenes.
+* You can adjust output values using the `ActionModifier_XXX` components.
+* You can provide behavior parameters for user configuration using the `PersistentData_SO` component.
 
-# PersistentData_XXX
-This module expose object fields to user, allowing them to tweak&save&share personal favorite configs. To use these module, you should create a gameobject with `PersistentData_XXX` component and setup the require fields (eg: Key, Event callback, dataOption), and place it under`PD Group` gameobject (Create one if not exists).
+**PersistentData_XXX**: This module exposes certain fields in the scene to users, making it easier for them to customize settings. To use this module, create a game object with the `PersistentData_XXX` component and set the relevant fields (such as Key, dataOption, and event callbacks). Make sure this game object is a child of the `PD Group` game object (or create one if it doesn't exist).
+
+## Item-Specific Modules
+Modules specifically designed for item development can be found in the `Packages/AliveDesktopSDK/Threeyes/Plugins/ThreeyesPluginExpert/Module/Steamworks/Mod/Feature` directory. These modules provide common controllers (such as audio visualization controllers, system time synchronization controllers, etc.):
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106630.png)

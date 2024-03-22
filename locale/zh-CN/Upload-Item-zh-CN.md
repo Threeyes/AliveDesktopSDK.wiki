@@ -1,10 +1,12 @@
+# 上传Item到Workshop
+
 当你完成Item的打包后，可以尝试将Item上传到Workshop。在开始之前，您应该：
 * 确保已使用正确的账号登录Steam；
-* 完成所有必须素材的编辑（如场景和预览图）。
+* 完成所有必须信息的编辑（如场景和预览图）。
 
 点击`Item Manager`窗口的`Upload`按钮就能开始上传，上传成功后在`Console`窗口会出现一条完成提示，然后Item会得到一个唯一的Workshop id：
 
-![image](https://github.com/Threeyes/AliveCursorSDK/wiki/images/180403002-f22452d0-f7a5-4541-8151-04bdcd4b86c3.png)
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180403002-f22452d0-f7a5-4541-8151-04bdcd4b86c3.png)
 
 # 注意
 * 单击`Open Url`按钮可打开该Item在Workshop的页面。

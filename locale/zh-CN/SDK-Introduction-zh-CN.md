@@ -1,7 +1,5 @@
-SDK提供了各种友好的支持来简化你的开发进程。
-
 # 共享资源
-SDK提供了常用的共享资源如预制物、配置文件及贴图等，你可以在`Packages/AliveDesktopSDK/Threeyes/ShareAssets`目录下找到:
+SDK提供了常用的共享资源如预制物、配置文件及贴图等，方便你快速生成原型。你可以在`Packages/AliveDesktopSDK/Threeyes/ShareAssets`目录下找到:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/180972252-ef51b116-3d47-400f-950f-75235aeb85c9.png)
 
