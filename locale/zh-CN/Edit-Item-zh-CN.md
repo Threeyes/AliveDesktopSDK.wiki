@@ -1,6 +1,6 @@
 # 简介
 
-本SDK可以导出2种Item：场景（Scene）或模型（Model），通过 `Item Manager`窗口的 `Type`枚举可切换类型。每种Item里面都可包含 `资源文件（Assets）`，后面会详细介绍。应用一次只能加载一个场景Item，但可额外加载多个模型Item。
+本SDK可以导出2种Item：场景（Scene）或模型（Model），通过 `Item Manager`窗口的 `Type`枚举可切换类型。每种Item里面都可包含 `资源文件`（Assets），后面会详细介绍。应用一次只能加载一个场景Item，但可额外加载多个模型Item。
 
 
 | Item Type | Content       |
@@ -156,21 +156,21 @@
 
 ### AD_SOXXXPrefabInfo
 
-AD_SOXXXPrefabInfo类型的ScriptableObject文件用于存储`壳/装饰物体`的Prefab引用、标题及预览图等元数据：
+`AD_SOXXXPrefabInfo`类型的ScriptableObject文件用于存储`壳/装饰物体`的Prefab引用、标题及预览图等元数据：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321103909.png)
 
-如需创建AD_SOXXXPrefabInfo文件，可选中`Project`窗口中对应的`壳/装饰物体`Prefab，点击顶部菜单`Alive Desktop/Create PrefabInfo`中合适的选项，SDK将会自动基于所有选中Prefab的名称、预览图等数据，在 `[父文件夹]/PrefabInfo`目录生成对应的文件：
+如需创建`AD_SOXXXPrefabInfo`文件，可选中`Project`窗口中对应的`壳/装饰物体`Prefab，点击顶部菜单`Alive Desktop/Create PrefabInfo`中合适的选项，SDK将会自动基于所有选中Prefab的名称、预览图等数据，在 `[父文件夹]/PrefabInfo`目录生成对应的文件：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106909.png)
 
 ### AD_SOXXXPrefabInfoGroup
 
-AD_SOXXXPrefabInfoGroup类型的ScriptableObject文件可用于存储多个AD_SOXXXPrefabInfo，可用于将相似的`壳/装饰物体`整合在一起变为合集，如下图的音频可视化合集：
+`AD_SOXXXPrefabInfoGroup`类型的ScriptableObject文件可用于存储多个`AD_SOXXXPrefabInfo`，可用于将相似的`壳/装饰物体`整合在一起变为合集，如下图的音频可视化合集：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321104909.png)
 
-如需创建AD_SOXXXPrefabInfoGroup文件，请在`Project`窗口的空白处点击右键，选择`Create/Alive Desktop/PrefabInfo`中的`ShellItemGroup`或`DecorationItemGroup`选项，SDK就会生成对应的文件。在`Project`窗口选中生成的文件，就能在`Inspector`窗口中设置其标题（Title）及AD_SOXXXPrefabInfo列表（ListData）。你也可以在`Inspector`窗口对该组件右键并选中`InitUsingCurFolder`，SDK就会自动搜索该文件所在文件夹下的所有AD_SOXXXPrefabInfo并添加到ListData字段中。
+如需创建`AD_SOXXXPrefabInfoGroup`文件，请在`Project`窗口的空白处点击右键，选择`Create/Alive Desktop/PrefabInfo`中的`ShellItemGroup`或`DecorationItemGroup`选项，SDK就会生成对应的文件。在`Project`窗口选中生成的文件，就能在`Inspector`窗口中设置其标题（Title）及`AD_SOXXXPrefabInfo`列表（ListData）。你也可以在`Inspector`窗口对该组件右键并选中`InitUsingCurFolder`，SDK就会自动搜索该文件所在文件夹下的所有`AD_SOXXXPrefabInfo`并添加到ListData字段中。
 
 上述几种文件的关系如下：
 
@@ -182,5 +182,5 @@ flowchart LR;
 
 注意：
 
-* 程序运行时会扫描Item包中所有AD_SOXXXPrefabInfoGroup类型的资源，从而列出对应的`壳/装饰物体`。
-* 每个Item包内可包含多个AD_SOXXXPrefabInfoGroup文件。
+* 程序运行时会扫描Item包中所有`AD_SOXXXPrefabInfoGroup`类型的资源，从而列出对应的`壳/装饰物体`。
+* 每个Item包内可包含多个`AD_SOXXXPrefabInfoGroup`文件。
