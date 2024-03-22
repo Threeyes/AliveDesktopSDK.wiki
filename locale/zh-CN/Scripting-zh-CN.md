@@ -27,7 +27,7 @@ public static class AD_ManagerHolder
 * IHubSystemAudio_XXXDataChangedHandler: `系统音频数据改变`。
 
 # 限制
-出于安全原因，某些脚本不允许包含在mods中：
+出于安全原因，以下某些脚本不允许包含在mods中：
 
 **Assembly**：
 * UnityEditor
