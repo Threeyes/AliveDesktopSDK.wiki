@@ -128,31 +128,33 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/a3047fea0a1fbabea39613cf8067cf05d232016b.png)
 
-按照是否能互动，也可以把它们细分为：
-
-* 静态（Static）物体：仅提供基础的装饰功能，不可交互。如墙壁模块、树木等都可作为静态物体；
-* 可交互（Interactable）物体：可接受玩家的输入信息（抓取、开关、驾驶等），或与环境物体进行互动（如被Socket吸取）。如下图的玩具车，用户可以驾驶该物体，也可以附着在其指定位置：
-
-![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
+按照以下流程可创建`壳/装饰物体`。
 
 ### 初始化Prefab
 
-如需初始化`壳/装饰物体`，请在`Project`窗口中选中对应的Prefab，然后点击顶部菜单`Alive Desktop/Init Select`中合适的选项，SDK将会为其添加必须的组件：
+首先，物体需要按照规则进行建模及摆放：
+* 根物体的缩放值为1，整体与真实世界的尺寸一致（Unity中的1单位对应真实世界的1米）；
+* 如果物体与物理引擎有关，请为其增加必要的碰撞体。
+* 根物体的锚点放在物体的底部，其局部X/Y/Z轴分别对应物体的右/上/前方（基于Unity坐标系）：
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
+
+物体制作完成后需要将其变成Prefab，然后在`Project`窗口中选中该Prefab，点击顶部菜单`Alive Desktop/[Shell/Decoration]/Init/...`中合适的选项，SDK将会为其添加必须的组件：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321105909.png)
 
-部分组件是必须包含的，否则会出现无法正常序列化等问题，说明如下：
+以下组件是物体必须包含的，否则会出现无法正常序列化等问题：
 
 * `AD_DefaultShellItem/AD_DefaultDecorationItem`：标记该物体为`壳/装饰物体`。
 * `RuntimeSerializable_GameObject`：管理物体的整体序列化数据。
 * `RuntimeSerializable_Transform`：管理物体的Transform组件序列化数据。
 
-物体的制作规范：
+按照是否能互动，物体可细分为：
 
-* 根物体的缩放值为1，整体与真实世界的尺寸一致（Unity中的1单位对应真实世界的1米）；
-* 根物体的锚点放在物体的底部，其局部X/Y/Z轴分别对应物体的右/上/前方（基于Unity坐标系）：
+* 静态（Static）物体：仅提供基础的装饰功能，不可交互。如墙壁模块、树木等都可作为静态物体；
+* 可交互（Interactable）物体：可接受玩家的输入信息（抓取、开关、驾驶等），或与环境物体进行互动（如被Socket吸取）。如下图的玩具车，用户可以驾驶该物体，也可以附着在其指定位置：
 
-![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
 
 ### AD_SOXXXPrefabInfo
 
@@ -160,18 +162,22 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321103909.png)
 
-如需创建`AD_SOXXXPrefabInfo`文件，可选中`Project`窗口中对应的`壳/装饰物体`Prefab，点击顶部菜单`Alive Desktop/Create PrefabInfo`中合适的选项，SDK将会自动基于所有选中Prefab的名称、预览图等数据，在 `[父文件夹]/PrefabInfo`目录生成对应的文件：
+如需创建`AD_SOXXXPrefabInfo`文件，可选中`Project`窗口中对应的`壳/装饰物体`Prefab，点击顶部菜单`Alive Desktop/[Shell/Decoration]/PrefabInfo/Create`，SDK将会自动基于所有选中Prefab的名称、预览图等数据，在 `[选中Prefab的文件夹]/PrefabInfo`目录生成对应的文件：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106909.png)
 
 ### AD_SOXXXPrefabInfoGroup
 
-`AD_SOXXXPrefabInfoGroup`类型的ScriptableObject文件可用于存储多个`AD_SOXXXPrefabInfo`，可用于将相似的`壳/装饰物体`整合在一起变为合集，如下图的音频可视化合集：
+`AD_SOXXXPrefabInfoGroup`类型的ScriptableObject文件用于存储多个`AD_SOXXXPrefabInfo`，将相似的`壳/装饰物体`整合在一起变为合集，如下图的音频可视化物体合集：
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321104909.png)
 
-如需创建`AD_SOXXXPrefabInfoGroup`文件，请在`Project`窗口的空白处点击右键，选择`Create/Alive Desktop/PrefabInfo`中的`ShellItemGroup`或`DecorationItemGroup`选项，SDK就会生成对应的文件。在`Project`窗口选中生成的文件，就能在`Inspector`窗口中设置其标题（Title）及`AD_SOXXXPrefabInfo`列表（ListData）。你也可以在`Inspector`窗口对该组件右键并选中`InitUsingCurFolder`，SDK就会自动搜索该文件所在文件夹下的所有`AD_SOXXXPrefabInfo`并添加到ListData字段中。
+如需创建或更新`AD_SOXXXPrefabInfoGroup`文件，有以下几种办法：
+* 选中`Project`窗口中对应的`AD_SOXXXPrefabInfo`文件，点击顶部菜单`Alive Desktop/[Shell/Decoration]/PrefabInfo/Group Selected`，SDK就会生成对应的文件。选中生成的文件，就能在`Inspector`窗口中设置其标题（Title）及`AD_SOXXXPrefabInfo`列表（ListData）。
+* 在`Project`窗口的空白处点击右键，选择`Create/Alive Desktop/PrefabInfo/[ShellItemGroup/DecorationItemGroup]`，SDK就会生成对应的文件。
+* 选中已创建`AD_SOXXXPrefabInfoGroup`文件，在`Inspector`窗口对该组件右键并选中`InitUsingCurFolder`，SDK就会自动搜索该文件所在文件夹下的所有`AD_SOXXXPrefabInfo`并更新到ListData字段中。
 
+### 各种文件的关系
 上述几种文件的关系如下：
 
 ```mermaid

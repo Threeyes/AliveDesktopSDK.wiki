@@ -126,6 +126,26 @@ The following two types of Prefab objects are quite special, as they are mainly 
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/a3047fea0a1fbabea39613cf8067cf05d232016b.png)
 
+Follow the following process to create `Shell/Decoration Objects`.
+
+### Initializing Prefabs
+
+Firstly, objects need to be modeled and placed according to rules:
+* The root object's scale should be 1, matching the real-world size (where 1 Unity unit corresponds to 1 meter in the real world).
+* The root object's pivot point should be at the bottom of the object, with its local X/Y/Z axes corresponding to the object's right/up/front directions (based on the Unity coordinate system):
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
+
+After the object is made, it needs to be turned into Prefab, and then select the Prefab in the `Project` window and click an appropriate option in the top menu `Alive Desktop/[Shell/Decoration]/Init/...`. The SDK will add the necessary components:
+
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321105909.png)
+
+The following components are mandatory to include; otherwise, issues related to serialization may occur:
+
+* `AD_DefaultShellItem/AD_DefaultDecorationItem`: Marks this object as a `Shell/Decoration item`.
+* `RuntimeSerializable_GameObject`: Manages overall serialization data for the object.
+* `RuntimeSerializable_Transform`: Manages serialization data for the Transform component.
+
 Based on interactivity, they can also be categorized as:
 
 * **Static Objects**: These provide basic decorative functionality and are not interactive. Examples include wall modules, trees, etc.
@@ -133,42 +153,29 @@ Based on interactivity, they can also be categorized as:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
 
-### Initializing Prefabs
-
-To initialize `Shell/Decoration Items`, select the corresponding Prefab in the `Project` window, and then click an appropriate option in the top menu `Alive Desktop/Init Select`. The SDK will add the necessary components:
-
-![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321105909.png)
-
-Some components are mandatory to include; otherwise, issues related to serialization may occur. Here are the details:
-
-* `AD_DefaultShellItem/AD_DefaultDecorationItem`: Marks this object as a `Shell/Decoration item`.
-* `RuntimeSerializable_GameObject`: Manages overall serialization data for the object.
-* `RuntimeSerializable_Transform`: Manages serialization data for the Transform component.
-
-### Object Creation Guidelines:
-
-* The root object's scale should be 1, matching the real-world size (where 1 Unity unit corresponds to 1 meter in the real world).
-* The root object's pivot point should be at the bottom of the object, with its local X/Y/Z axes corresponding to the object's right/up/front directions (based on the Unity coordinate system):
-
-![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
-
 ### AD_SOXXXPrefabInfo
 
 The `AD_SOXXXPrefabInfo` type of ScriptableObject file is used to store metadata for `Shell/Decoration Items`, including the Prefab reference, title, and preview image:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321103909.png)
 
-To create an `AD_SOXXXPrefabInfo` file, select the corresponding `Shell/Decoration object` Prefab in the `Project` window. Then, click an appropriate option in the top menu `Alive Desktop/Create PrefabInfo`. The SDK will automatically generate a file based on the names, preview images, and other data from all selected Prefabs in the `[Parent Folder]/PrefabInfo` directory:
+To create an `AD_SOXXXPrefabInfo` file, select the corresponding `Shell/Decoration object` Prefab in the `Project` window. Then, click an appropriate option in the top menu `Alive Desktop/[Shell/Decoration]/PrefabInfo/Create`. The SDK will automatically generate a file based on the names, preview images, and other data from all selected Prefabs in the `[Parent Folder]/PrefabInfo` directory:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106909.png)
 
 ### AD_SOXXXPrefabInfoGroup
 
-The `AD_SOXXXPrefabInfoGroup` type of ScriptableObject file can store multiple `AD_SOXXXPrefabInfo` instances. It allows you to group similar `Shell/Decoration Items` together as a collection. For example, in the image below, it represents an audio visualization collection:
+The `AD_SOXXXPrefabInfoGroup` type of ScriptableObject file can store multiple `AD_SOXXXPrefabInfo` instances. It allows you to group similar `Shell/Decoration Items` together as a collection. For example, in the image below, it represents an audio visualization object collection:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321104909.png)
 
 To create an `AD_SOXXXPrefabInfoGroup` file, right-click in the `Project` window's blank area and choose `Create/Alive Desktop/PrefabInfo`. Select either the `ShellItemGroup` or `DecorationItemGroup` option. The SDK will generate the corresponding file. In the `Inspector` window, you can set the Title and the `AD_SOXXXPrefabInfo` ListData for the created group. You can also right-click on the component in the `Inspector` window and choose `InitUsingCurFolder`. The SDK will automatically search for all `AD_SOXXXPrefabInfo` files in the folder where this file is located and add them to the ListData field.
+
+Here's several methods to create or update an `AD_SOXXXPrefabInfoGroup` file:
+
+* Select the corresponding `AD_SOXXXPrefabInfo` files in the `Project` window, and click on the top menu `Alive Desktop/[Shell/Decoration]/PrefabInfo/Group Selected`. The SDK will then generate the corresponding file. After selecting the generated file, you can set its title and the list of `AD_SOXXXPrefabInfo` items (ListData) in the `Inspector` window.
+* Right-click in an empty area within the `Project` window, choose `Create/Alive Desktop/PrefabInfo/[ShellItemGroup/DecorationItemGroup]`. The SDK will generate the corresponding file.
+* If you have already created an `AD_SOXXXPrefabInfoGroup` file, select it in the `Project` window, and right-click on the component in the `Inspector` window, then choose the `InitUsingCurFolder` option. The SDK will automatically search for all `AD_SOXXXPrefabInfo` instances within the folder where the file is located and update the `ListData` field accordingly.
 
 The relationship between these file types is as follows:
 
