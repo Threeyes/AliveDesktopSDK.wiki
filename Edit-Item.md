@@ -153,6 +153,9 @@ Based on interactivity, they can also be categorized as:
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
 
+Note:
+*  Nested prefabs (i.e., prefabs that contain other prefabs within them) after packaging may experience order misalignment issues during initialization. Therefore, it is recommended to, after completing the editing process, enter the preview mode of the root prefab, right-click on all its child prefabs, and choose the `Prefab/[Unpack/Unpack Completely]` menu option to dismantle their prefab status (which can later be reconnected using the `Prefab/Reconnect Prefab...` function if modifications are needed).
+
 ### AD_SOXXXPrefabInfo
 
 The `AD_SOXXXPrefabInfo` type of ScriptableObject file is used to store metadata for `Shell/Decoration Items`, including the Prefab reference, title, and preview image:

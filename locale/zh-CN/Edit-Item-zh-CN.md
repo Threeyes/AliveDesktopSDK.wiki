@@ -156,6 +156,10 @@
 
 ![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ToyCar.gif)
 
+注意：
+* 打包后的嵌套Prefab资源（也就是在Prefab中包含了其他Prefab），会在初始化时出现顺序错乱的问题。因此建议在编辑完成后，进入根Prefab的预览模式，对其所有子Prefab右键并选择 `Prefab/[Unpack/Unpack Completely]`菜单来取消其Prefab状态（后续需要修改时可以通过`Prefab/Reconnect Prefab...`重新链接）：
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321106666.png)
+
 ### AD_SOXXXPrefabInfo
 
 `AD_SOXXXPrefabInfo`类型的ScriptableObject文件用于存储`壳/装饰物体`的Prefab引用、标题及预览图等元数据：
