@@ -135,9 +135,13 @@
 首先，物体需要按照规则进行建模及摆放：
 * 根物体的缩放值为1，整体与真实世界的尺寸一致（Unity中的1单位对应真实世界的1米）；
 * 如果物体与物理引擎有关，请为其增加必要的碰撞体。
-* 根物体的锚点放在物体的底部，其局部X/Y/Z轴分别对应物体的右/上/前方（基于Unity坐标系）：
-
-![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
+* 根物体的锚点放在物体的底部，其局部X/Y/Z轴分别对应物体的右/上/前方（基于Unity坐标系）。为了方便查看，可以基于物体的可摆放区域，在建模场景中如下摆放（注意它们的锚点朝向以及局部旋转值）：
+    * 物体主要摆放在地面：
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ObjOnFloor.png)
+    * 物体主要附着在墙壁：
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ObjOnWall.png)
+    * 物体主要附着在天花板：
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ObjOnCeiling.png)
 
 物体制作完成后需要将其变成Prefab，然后在`Project`窗口中选中该Prefab，点击顶部菜单`Alive Desktop/[Shell/Decoration]/Init/...`中合适的选项，SDK将会为其添加必须的组件：
 

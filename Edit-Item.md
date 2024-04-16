@@ -132,9 +132,13 @@ Follow the following process to create `Shell/Decoration Objects`.
 
 Firstly, objects need to be modeled and placed according to rules:
 * The root object's scale should be 1, matching the real-world size (where 1 Unity unit corresponds to 1 meter in the real world).
-* The root object's pivot point should be at the bottom of the object, with its local X/Y/Z axes corresponding to the object's right/up/front directions (based on the Unity coordinate system):
-
-![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/20240321141953.png)
+* The root object's pivot point should be at the bottom of the object, with its local X/Y/Z axes corresponding to the object's right/up/front directions (based on the Unity coordinate system). For the convenience of viewing, based on the placeable area of objects, they can be placed in the modeling scene as follows (note their anchor orientation and local rotation values):
+    * Objects are mainly placed on the ground:
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ObjOnFloor.png)
+    * Objects mainly attach to walls:
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ObjOnWall.png)
+    * Objects mainly attach to the ceiling:
+![image](https://github.com/Threeyes/AliveDesktopSDK/wiki/images/ObjOnCeiling.png)
 
 After the object is made, it needs to be turned into Prefab, and then select the Prefab in the `Project` window and click an appropriate option in the top menu `Alive Desktop/[Shell/Decoration]/Init/...`. The SDK will add the necessary components:
 
